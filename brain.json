@@ -1,4 +1,9 @@
 {
   "entries": [],
-  "logs": []
+  "logs": [
+    {
+      "note": "Manual remote run",
+      "timestamp": "2026-12-12T19:29:14.499284"
+    }
+  ]
 }
