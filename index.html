@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساعدي الذكي</title>
+  <style>
+    body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; display: flex; flex-direction: column; height: 100vh; }
+    header { background: #1e293b; padding: 14px; text-align: center; font-weight: bold; border-bottom: 1px solid #334155; }
+    #chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 80%; padding: 10px 14px; border-radius: 12px; line-height: 1.5; }
+    .user { background: #2563eb; align-self: flex-start; }
+    .bot { background: #1e293b; border: 1px solid #334155; align-self: flex-end; }
+    form { display: flex; gap: 8px; padding: 12px; background: #1e293b; border-top: 1px solid #334155; }
+    input { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 16px; }
+    button { padding: 12px 18px; border: none; border-radius: 8px; background: #22c55e; color: #000; font-weight: bold; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>شات الذكاء الاصطناعي الخاص بي</header>
+  <div id="chat">
+    <div class="msg bot">أهلاً بيك! اسألني في أي حاجة علمتهالي في brain.json.</div>
+  </div>
+  <form id="form">
+    <input id="input" type="text" placeholder="اكتب رسالتك هنا..." autocomplete="off" required />
+    <button type="submit">إرسال</button>
+  </form>
+
+  <script>
+    let entries = [];
+
+    async function loadBrain() {
+      try {
+        const res = await fetch("./brain.json?t=" + Date.now());
+        const data = await res.json();
+        entries = data.entries || [];
+      } catch (e) {
+        addMsg("تنبيه: تأكد من وجود ملف brain.json بجانب الصفحة.", "bot");
+      }
+    }
+
+    function addMsg(text, who) {
+      const div = document.createElement("div");
+      div.className = "msg " + who;
+      div.textContent = text;
+      const chat = document.getElementById("chat");
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function findReply(question) {
+      const qWords = new Set(question.toLowerCase().trim().split(/\s+/));
+      let best = null;
+      let maxScore = 0;
+
+      for (const item of entries) {
+        const kWords = new Set((item.question || "").toLowerCase().trim().split(/\s+/));
+        let score = 0;
+        for (const w of qWords) if (kWords.has(w)) score++;
+        if (score > maxScore) {
+          maxScore = score;
+          best = item;
+        }
+      }
+      return (best && maxScore > 0) ? best.answer : "لسه ماتعلمتش إجابة السؤال ده.. ادخل على مكان التدريب وعلّمهولي!";
+    }
+
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("input");
+      const q = input.value.trim();
+      if (!q) return;
+      addMsg(q, "user");
+      input.value = "";
+      await loadBrain();
+      addMsg(findReply(q), "bot");
+    });
+
+    loadBrain();
+  </script>
+</body>
+</html>
