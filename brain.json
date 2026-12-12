@@ -1,13 +1,16 @@
 {
-  "entries": [],
-  "logs": [
+  "entries": [
     {
-      "note": "Manual remote run",
-      "timestamp": "2026-12-12T19:29:14.499284"
+      "question": "ازيك",
+      "answer": "الحمد لله تمام، إنت عامل إيه؟"
     },
     {
-      "note": "Manual remote run",
-      "timestamp": "2026-12-12T19:34:00.970267"
+      "question": "مين عملك",
+      "answer": "عملني يوسف كنظام ذكاء اصطناعي شغال على GitHub."
+    },
+    {
+      "question": "بتعمل إيه",
+      "answer": "برد على أسئلتك من ذاكرتي وأتعلم معلومات جديدة خطوة بخطوة."
     }
   ]
 }
