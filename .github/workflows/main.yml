@@ -1,0 +1,50 @@
+name: AI Brain System
+
+on:
+  workflow_dispatch:
+    inputs:
+      teach_q:
+        description: "السؤال أو الموضوع (اختياري)"
+        required: false
+        default: ""
+      teach_a:
+        description: "الإجابة أو المعلومة (اختياري)"
+        required: false
+        default: ""
+      run_note:
+        description: "ملاحظة التشغيل"
+        required: false
+        default: "Manual remote run"
+  schedule:
+    - cron: "0 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  run-brain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run main.py
+        env:
+          TEACH_Q: ${{ github.event.inputs.teach_q }}
+          TEACH_A: ${{ github.event.inputs.teach_a }}
+          RUN_NOTE: ${{ github.event.inputs.run_note }}
+        run: |
+          python main.py
+
+      - name: Save changes to GitHub
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add .
+          git diff --staged --quiet || (git commit -m "Update brain.json" && git push)
+          
