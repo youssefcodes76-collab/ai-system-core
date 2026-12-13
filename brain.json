@@ -18,5 +18,22 @@
       "note": "",
       "timestamp": "2026-12-13T11:57:26.883048"
     }
-  ]
+  ],
+  "scan_report": {
+    "target_input": "http://testphp.vulnweb.com",
+    "normalized_url": "http://testphp.vulnweb.com",
+    "host": "testphp.vulnweb.com",
+    "ip_address": "44.228.249.3",
+    "http_status": null,
+    "scanned_at": "2026-12-13 12:38:00 UTC",
+    "findings_count": 1,
+    "findings": [
+      {
+        "type": "Connection Error",
+        "severity": "تنبيه",
+        "detail": "تعذر الوصول للرابط عبر HTTP/HTTPS: HTTPConnectionPool(host='testphp.vulnweb.com', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPConnection(host='testphp.vulnweb.com', port=80) at 0x72e469bb6810>, 'Connection to testphp.vulnweb.com timed out. (connect timeout=10)'))"
+      }
+    ],
+    "nmap_scan": "Starting Nmap 7.98 ( https://nmap.org ) at 2026-12-13 12:37 +0000\nNote: Host seems down. If it is really up, but blocking our ping probes, try -Pn\nNmap done: 1 IP address (0 hosts up) scanned in 2.52 seconds"
+  }
 }
